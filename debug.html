@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Muzik Debug</title>
+</head>
+
+<body style="background:#111;color:#fff;font-family:monospace;padding:20px">
+  <h2>🔍 Audio Debug</h2>
+  <div id="log"></div>
+  <br>
+  <button onclick="testAudio()"
+    style="padding:10px 20px;background:#e8192c;color:#fff;border:none;cursor:pointer;font-size:16px">Test
+    t1.mp3</button>
+  <audio id="a"></audio>
+  <script>
+    function log(msg, color = '#fff') {
+      document.getElementById('log').innerHTML += `<div style="color:${color};margin:4px 0">→ ${msg}</div>`;
+    }
+    log('Page loaded at: ' + window.location.href);
+    log('Protocol: ' + window.location.protocol);
+
+    function testAudio() {
+      const a = document.getElementById('a');
+      a.src = 't1.mp3';
+      log('Trying to load t1.mp3...');
+      a.addEventListener('canplay', () => log('✅ CAN PLAY - file found!', '#0f0'), { once: true });
+      a.addEventListener('error', (e) => {
+        const codes = { 1: 'ABORTED', 2: 'NETWORK', 3: 'DECODE', 4: 'NOT_SUPPORTED' };
+        log('❌ ERROR code ' + a.error?.code + ': ' + (codes[a.error?.code] || 'unknown'), '#f44');
+        log('Make sure t1.mp3 is in the SAME folder as this HTML file', '#fa0');
+      }, { once: true });
+      a.load();
+    }
+  </script>
+</body>
+
+</html>
